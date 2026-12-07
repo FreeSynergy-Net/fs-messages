@@ -31,14 +31,14 @@ Latest tag: `v0.0.2` (the core only; the tag of 0.0.3 is set at release). The ve
 
 ## Part of FreeSynergy
 
-Messenger is where you talk, and later where you talk to an AI that works with the other programs. FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>. Start with the [manifesto](https://freesynergy.github.io/fs-documentation/manifesto/) if you want to know why we do this.
+Messenger is where you talk, and later where you talk to an AI that works with the other programs. FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy-Net/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>. Start with the [manifesto](https://freesynergy.github.io/fs-documentation/manifesto/) if you want to know why we do this.
 
 
 ## For developers
 
 - Workspace crates: `fs-messages-core` (core, no GUI, no network), `fs-messages-guard` (the AI guard), `fs-messages-mail` (the mail connector), `fs-messages-matrix` (the Matrix connector), `fs-messages-server` (the contract over a local socket), `fs-messages-client` (the contract as a client), `fs-messages-simple` (the frontend `simple`, a process of its own, depends only on the client and fs-components), `fs-messages-bin` (the command `fs-messages`: starter and `serve`).
 - Engine and frontend are separate processes (ADR 0021, 0094 draft); the manifest of the frontend is `packaging/frontends/simple.metainfo.xml`.
-- The contract is `messenger.capnp` in [fs-interfaces](https://github.com/FreeSynergy/fs-interfaces) (draft). Messenger owns it.
+- The contract is `messenger.capnp` in [fs-interfaces](https://github.com/FreeSynergy-Net/fs-kernel-interfaces) (draft). Messenger owns it.
 - Build and test: `cargo build --workspace` and `cargo test --workspace` (the window crates need the system libraries of Blinc; the tests do not open a window). The mail tests need the test servers in `scripts/test-servers`.
 - Design: [DESIGN.md](DESIGN.md); each of the other two crates has its own `DESIGN.md`.
 - Licence: MIT OR Apache-2.0.
