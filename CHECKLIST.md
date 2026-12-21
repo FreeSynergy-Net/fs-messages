@@ -10,3 +10,5 @@ These are the open items for this repo.
 - [ ] capnp and capnp-rpc are 0.27 in the server crate; latest is 0.28.x; follows the contract line, not this repo
 
 Prepared with the help of an AI assistant (Claude).
+- [ ] 21.12. Forgetting: signature check and evidence in the messenger · check message signatures without storing them, add a step to secure evidence, and forget old session keys together with messages
+- [ ] 21.12. Move the guard with its tests unchanged first · move the guard code and its 284 fail-closed tests on old pins, then adapt to the contract; no guard test deleted; changed assertions listed by name
