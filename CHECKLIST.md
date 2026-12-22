@@ -10,3 +10,4 @@ These are the open items for this repo.
 - [ ] capnp and capnp-rpc are 0.27 in the server crate; latest is 0.28.x; follows the contract line, not this repo
 
 Prepared with the help of an AI assistant (Claude).
+- [ ] 22.12. Android and iOS: the desktop window of fs-messages-simple must be a cargo feature `desktop-shell` (default on) that follows the feature of the same name in fs-kernel-components (fs-components-app, local branch c8/android-shell, rides in the daily components release); mobile builds use `--no-default-features` and the entry shell of the platform (`blinc_platform_android`, `blinc_platform_ios`); or a `not-for` row in the platform data if the crate is a desktop-only program. Root cause: Blinc `windowed` pulls winit/android-activity without a backend (REPORT-platform-check-2026-12-22.md, card A-1)
