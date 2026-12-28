@@ -18,7 +18,7 @@ description = { en = "Talk to other people of this installation in conversations
 
 [contract]
 version = "0.1"
-# The id is a random 64-bit file id with the top bit set, drawn by C4 on 28.12.2026 because the generator needs one before it will write; the tool must replace it when the module is in the catalog (CHECKLIST.md).
+# The id is a random 64-bit file id with the top bit set, drawn by hand on 28.12.2026 because the generator needs one before it will write; the tool must replace it when the module is in the catalog (CHECKLIST.md).
 id = "0xfc7b2746a68b91c3"
 provides = []
 
