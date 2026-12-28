@@ -18,6 +18,7 @@ description = { en = "Talk to other people of this installation in conversations
 
 [contract]
 version = "0.1"
+# The id is a random 64-bit file id with the top bit set, drawn by C4 on 28.12.2026 because the generator needs one before it will write; the tool must replace it when the module is in the catalog (CHECKLIST.md).
 id = "0xfc7b2746a68b91c3"
 provides = []
 
@@ -51,7 +52,3 @@ text = { en = "Only the people of a conversation see its messages. A person who 
 [[help]]
 topic = "read-marks"
 text = { en = "Read marks are yours alone. Nobody else sees which messages you have read.", de = "Gelesen-Markierungen gehören dir allein. Niemand sonst sieht, welche Nachrichten du gelesen hast." }
-
-[[help]]
-topic = "search"
-text = { en = "The search finds the messages you may see whose text contains your words, the newest first. Upper and lower case do not matter.", de = "Die Suche findet die Nachrichten, die du sehen darfst und deren Text deine Wörter enthält, die neuesten zuerst. Groß- und Kleinschreibung spielt keine Rolle." }
