@@ -1,0 +1,16 @@
+# Texte des Programms messages (Unicode MessageFormat 2), je ein Eintrag je Schlüssel aus forms/. Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+messages-title = FreeSynergy Nachrichten
+menu-messages = Nachrichten
+menu-new-conversation = Neues Gespräch
+menu-send = Nachricht senden
+menu-mark-read = Als gelesen markieren
+menu-mark-unread = Als ungelesen markieren
+menu-edit = Meine Nachricht ändern
+menu-add-participant = Person hinzufügen
+menu-remove-participant = Person entfernen
+menu-view = Ansicht
+view-conversations = Gespräche
+tab-conversations = Gespräche
+tab-thread = Nachrichten
+messages-empty-title = Noch keine Gespräche
+messages-empty-text = Beginne ein Gespräch im Menü Nachrichten, dann erscheint es hier.

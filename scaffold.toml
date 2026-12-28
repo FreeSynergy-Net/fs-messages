@@ -1,0 +1,57 @@
+# Blueprint of fs-messages (schema 2, ADR 0099). Data-only package: the conversations, the messages and the rules for who sees what
+# belong to the module messages (repo fs-module-message today, to be renamed fs-module-messages with the module wave); how a message reaches another system (mail, Matrix) is done by connection
+# packages, which this program does not require; the forms description lies in forms/.
+# Replaces the legacy code of this repo (crates fs-messages-core, -guard, -mail, -matrix): that line is Obsolete, nothing of it is kept usable.
+schema = 2
+
+[program]
+name = "messages"
+version = "0.0.1"
+skeleton = "0.1.0"
+capability = "messages"
+categories = ["Network", "Chat"]
+# Standard icon name (freedesktop Icon Naming Specification); an own FreeSynergy icon does not exist yet.
+icon = "mail-message-new"
+starter_min = "0.7.0"
+summary = { en = "Conversations and messages", de = "Gespräche und Nachrichten" }
+description = { en = "Talk to other people of this installation in conversations: see your conversations, read a thread, send a message, mark messages read or unread and search them. Only the people of a conversation see its messages. So far the window works only with generated test records, not with real messages.", de = "Sprich mit anderen Personen dieser Installation in Gesprächen: sieh deine Gespräche, lies einen Verlauf, sende eine Nachricht, markiere Nachrichten als gelesen oder ungelesen und durchsuche sie. Nur die Personen eines Gesprächs sehen dessen Nachrichten. Das Fenster arbeitet bisher nur mit erzeugten Testdaten, noch nicht mit echten Nachrichten." }
+
+[contract]
+version = "0.1"
+id = "0xfc7b2746a68b91c3"
+provides = []
+
+[ci]
+release = "69cdaed43570219cc5568b658d736b3ccc0ce3e8"
+
+# Art 1: the module messages (fs-module-messages) owns the kinds conversation, membership, message and read-mark.
+[[module]]
+name = "messages"
+kind = "standard"
+version = "0.2.0"
+
+[[type]]
+name = "Conversation"
+module = "messages"
+
+[[type]]
+name = "Message"
+module = "messages"
+
+# `standard` is the `id` of the forms file.
+[[frontend]]
+standard = "messages"
+layout = "forms/messages.toml"
+covers = "all"
+
+[[help]]
+topic = "who-sees"
+text = { en = "Only the people of a conversation see its messages. A person who joins without the history does not see what was said before.", de = "Nur die Personen eines Gesprächs sehen dessen Nachrichten. Wer ohne den bisherigen Verlauf beitritt, sieht nicht, was vorher gesagt wurde." }
+
+[[help]]
+topic = "read-marks"
+text = { en = "Read marks are yours alone. Nobody else sees which messages you have read.", de = "Gelesen-Markierungen gehören dir allein. Niemand sonst sieht, welche Nachrichten du gelesen hast." }
+
+[[help]]
+topic = "search"
+text = { en = "The search finds the messages you may see whose text contains your words, the newest first. Upper and lower case do not matter.", de = "Die Suche findet die Nachrichten, die du sehen darfst und deren Text deine Wörter enthält, die neuesten zuerst. Groß- und Kleinschreibung spielt keine Rolle." }

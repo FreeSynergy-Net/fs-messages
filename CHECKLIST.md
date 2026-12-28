@@ -1,12 +1,18 @@
-# Checklist: fs-messages
+# Checklist fs-messages
 
-The legacy messenger program: its core and guard move into the module message; this list holds upgrade candidates only (the code that moves is not upgraded in place).
+The program is a description over `fs-module-messages` (rule 4: no code here). Open items of THIS repo only; cards that change the module live in its CHECKLIST.
 
-These are the open items for this repo.
-
-- [ ] matrix-sdk is pinned =0.19.1 in the Matrix provider crate; latest is 0.20.0 (the provider needs a recent Rust, see its Cargo.toml). Upgrade when the code moves into the module
-- [ ] mail-parser is pinned =1.0.1 in the mail provider crate; latest is 1.0.5
-- [ ] pgp (rPGP) is 0.21 in the mail provider crate; latest is 0.22.1
-- [ ] capnp and capnp-rpc are 0.27 in the server crate; latest is 0.28.x; follows the contract line, not this repo
-
-Prepared with the help of an AI assistant (Claude).
+- [ ] The legacy crates (core, guard, mail, Matrix) were removed in the head that adds this description; the carry state of each part is in the triage paper of the messages track (rules to the module, guard to `fs-operator-guard`, transports to connection packages); nothing else is kept.
+- [ ] Generated files are missing: `fs-blueprint` writes the contract id, the workflows (the legacy `.github/workflows` were deleted with the code: the old ones built crates; copies of another program would carry its content hash) (`check`, `release`, `windows`), `packaging/*.desktop`, the metainfo and the layout file from `scaffold.toml`; run the tool of the pinned revision, never write them by hand.
+- [ ] The block catalog has no chat block: the thread is a `list` (the widget `message_composer` of fs-components exists but has no block contract). Card: a `thread` block with a composer, then the send field in the window instead of the menu command.
+- [ ] Declare the three computed forms in the form catalog: `conversations@1.0.0`, `thread@1.0.0`, `search@1.0.0` (module side: head `unreviewed/c4-messages-search-c570dcc2` of the module repo).
+- [ ] The scope words `{selected-conversation}` and `{search-text}` are unproven in the forms language (the capture and code programs use `all`, `project`, `messages:{selected-run}`); check against the real parser.
+- [ ] Sample data: a fixed source `messages.sample` for `--sample-data` (a few conversations, no real people).
+- [ ] The empty-view reasons by cause (module not connected, no people yet) as in the capture program.
+- [ ] Icon: `mail-message-new` is a standard icon name; an own icon does not exist yet.
+- [ ] Tag and release notes saying Obsolete for the old line; the old repo is deleted by the user's deletion script later, nothing is deleted by us.
+- [ ] The blueprint check reports `capability-unknown` and `module-unknown` for `messages` until the module is in the catalog (as for the capture program); the generated files (workflows, metainfo, desktop, layout) are copies of the capture program's pinned files and drift in their header hash: regenerate with `fs-blueprint new` as soon as the module is in the catalog.
+- [ ] The module repo is `fs-module-message` today; `scaffold.toml` and the forms name the module `messages` (contract 0.1.x) and follow the repo rename to `fs-module-messages` in the module wave (owner of the module rename).
+- [ ] Menu words that are missing: add a person and remove a person are in the menu; `message.send-many`, rename and trash of a conversation have no word or no menu entry yet (rename and trash need module words first).
+- [ ] The search page: needs a host word for the typed text (card at the owner of the host words, C11); the module form `search@1.0.0` is ready.
+- [ ] Move the summary, description and help texts of `scaffold.toml` from the inline en/de tables into text keys of `texts/*.mf2` when the blueprint schema allows keys there (all programs use the inline tables today).

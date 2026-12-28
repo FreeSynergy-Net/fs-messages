@@ -2,8 +2,8 @@
 Type=Application
 Name=FreeSynergy.Messages
 GenericName=Messages
-Comment=Mail, chat and AI agents in one place, encrypted only
+Comment=Conversations and messages
 Exec=fs-messages
 Icon=net.freesynergy.Messages
 Terminal=false
-Categories=Network;Chat;Email;
+Categories=Network;Chat;

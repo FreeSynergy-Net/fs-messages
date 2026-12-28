@@ -1,0 +1,188 @@
+# forms description of the messages frontend "messages": the conversations of the person, the thread of the chosen one.
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
+# Source = module messages. Forms (computed, served by the module): conversations@1.0.0 (id, title, lastSent, lastBody, unread),
+# thread@1.0.0 (id, author, body, sent, read; scope = the chosen conversation, the host word {selected-list}). The search form search@1.0.0 of the module has no page here yet (card: a host word for the typed text).
+# Commands are the keys of its command set messages@0.1: conversation.create, message.send, message.edit, message.mark-read, message.mark-unread.
+# Unproven (see CHECKLIST.md): the block catalog has no chat block; the thread is shown as a `list`.
+schema = 4
+kind = "frontend"
+id = "messages"
+extends = "net.freesynergy.Messages"
+exec = "fs-forms-run"
+title = "messages-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "messages@>=0.1.0, <0.2.0"
+
+# Source 1 = the conversations of the reader (form conversations@1.0.0, type Conversation), the newest activity first.
+[[source]]
+elem = "source:1"
+n = 1
+contract = "messages@>=0.1.0, <0.2.0"
+type = "Conversation"
+
+# Source 2 = the messages of the chosen conversation, the oldest first (form thread@1.0.0, type Message).
+[[source]]
+elem = "source:2"
+n = 2
+contract = "messages@>=0.1.0, <0.2.0"
+type = "Message"
+scope = "{selected-list}"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-messages"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+label = "menu-new-conversation"
+source = 1
+command = "conversation.create"
+key = "ctrl+n"
+
+[[menu.entries]]
+elem = "menu:1.1"
+kind = "command"
+label = "menu-send"
+source = 2
+command = "message.send"
+key = "ctrl+enter"
+
+[[menu.entries]]
+elem = "menu:1.5"
+kind = "command"
+label = "menu-add-participant"
+source = 1
+command = "conversation.add-participant"
+
+[[menu.entries]]
+elem = "menu:1.6"
+kind = "command"
+label = "menu-remove-participant"
+source = 1
+command = "conversation.remove-participant"
+
+[[menu.entries]]
+elem = "menu:1.2"
+kind = "command"
+label = "menu-mark-read"
+source = 2
+command = "message.mark-read"
+
+[[menu.entries]]
+elem = "menu:1.3"
+kind = "command"
+label = "menu-mark-unread"
+source = 2
+command = "message.mark-unread"
+
+[[menu.entries]]
+elem = "menu:1.4"
+kind = "command"
+label = "menu-edit"
+source = 2
+command = "message.edit"
+
+[[menu]]
+elem = "menu:2"
+kind = "menu"
+label = "menu-view"
+
+[[menu.entries]]
+elem = "menu:2.0"
+kind = "view"
+label = "view-conversations"
+view = "conversations"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+# ---- page 1: the conversations in the side, the thread of the chosen one in the main place
+[[page]]
+elem = "page:conversations"
+page = "conversations"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:conversations/side"
+at = "side"
+block = "list"
+source = 1
+title = "tab-conversations"
+
+[[page.place.bind]]
+elem = "binding:conversations/side/title/0"
+slot = "title"
+nth = 0
+field = "title"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:conversations/side/column/1"
+slot = "column"
+nth = 1
+field = "lastBody"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:conversations/side/column/2"
+slot = "column"
+nth = 2
+field = "unread"
+role = "compact"
+
+[[page.place]]
+elem = "block:conversations/main"
+at = "main"
+block = "list"
+source = 2
+title = "tab-thread"
+
+[[page.place.bind]]
+elem = "binding:conversations/main/title/0"
+slot = "title"
+nth = 0
+field = "body"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:conversations/main/column/1"
+slot = "column"
+nth = 1
+field = "author"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:conversations/main/column/2"
+slot = "column"
+nth = 2
+field = "sent"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:conversations/main/column/3"
+slot = "column"
+nth = 3
+field = "read"
+role = "compact"
+
+[[page.place]]
+elem = "block:conversations/empty"
+at = "empty"
+block = "empty-state"
+title = "messages-empty-title"
+text = "messages-empty-text"
+
+[[view]]
+elem = "view:conversations"
+view = "conversations"
