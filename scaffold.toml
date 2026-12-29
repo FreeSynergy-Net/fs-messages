@@ -1,5 +1,5 @@
 # Blueprint of fs-messages (schema 2, ADR 0099). Data-only package: the conversations, the messages and the rules for who sees what
-# belong to the module messages (repo fs-module-message today, to be renamed fs-module-messages with the module wave); how a message reaches another system (mail, Matrix) is done by connection
+# belong to the module messages (repo fs-module-messages); how a message reaches another system (mail, Matrix) is done by connection
 # packages, which this program does not require; the forms description lies in forms/.
 # Replaces the legacy code of this repo (crates fs-messages-core, -guard, -mail, -matrix): that line is Obsolete, nothing of it is kept usable.
 schema = 2
