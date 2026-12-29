@@ -2,7 +2,7 @@
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
 # Source = module messages. Forms (computed, served by the module): conversations@1.0.0 (id, title, lastSent, lastBody, unread),
 # thread@1.0.0 (id, author, body, sent, read; scope = the chosen conversation, the host word {selected-list}). The search form search@1.0.0 of the module has no page here yet (card: a host word for the typed text).
-# Commands are the keys of its command set messages@0.1: conversation.create, message.send, message.edit, message.mark-read, message.mark-unread.
+# Commands are the keys of its command set messages@0.1: conversation.create, conversation.update (rename, a host word), conversation.delete (to the trash, a host word), message.send, message.edit, message.mark-read, message.mark-unread, draft.create, draft.edit, draft.send, draft.delete.
 # Unproven (see CHECKLIST.md): the block catalog has no chat block; the thread is shown as a `list`.
 schema = 4
 kind = "frontend"
@@ -30,6 +30,13 @@ n = 2
 contract = "messages@>=0.1.0, <0.2.0"
 type = "Message"
 scope = "{selected-list}"
+
+# Source 3 = the drafts of the reader (form drafts@1.0.0, type Draft): the texts prepared for the person, by them or by an AI seat.
+[[source]]
+elem = "source:3"
+n = 3
+contract = "messages@>=0.1.0, <0.2.0"
+type = "Draft"
 
 [[menu]]
 elem = "menu:0"
@@ -90,6 +97,53 @@ kind = "command"
 label = "menu-edit"
 source = 2
 command = "message.edit"
+
+[[menu.entries]]
+elem = "menu:1.7"
+kind = "command"
+label = "menu-rename"
+source = 1
+command = "conversation.update"
+
+[[menu.entries]]
+elem = "menu:1.8"
+kind = "command"
+label = "menu-trash"
+source = 1
+command = "conversation.delete"
+
+[[menu]]
+elem = "menu:3"
+kind = "menu"
+label = "menu-drafts"
+
+[[menu.entries]]
+elem = "menu:3.0"
+kind = "command"
+label = "menu-draft-create"
+source = 3
+command = "draft.create"
+
+[[menu.entries]]
+elem = "menu:3.1"
+kind = "command"
+label = "menu-draft-edit"
+source = 3
+command = "draft.edit"
+
+[[menu.entries]]
+elem = "menu:3.2"
+kind = "command"
+label = "menu-draft-send"
+source = 3
+command = "draft.send"
+
+[[menu.entries]]
+elem = "menu:3.3"
+kind = "command"
+label = "menu-draft-delete"
+source = 3
+command = "draft.delete"
 
 [[menu]]
 elem = "menu:2"
@@ -174,6 +228,28 @@ elem = "binding:conversations/main/column/3"
 slot = "column"
 nth = 3
 field = "read"
+role = "compact"
+
+[[page.place]]
+elem = "block:conversations/drafts"
+at = "tab"
+parent = "block:conversations/main"
+block = "list"
+source = 3
+title = "tab-drafts"
+
+[[page.place.bind]]
+elem = "binding:conversations/drafts/title/0"
+slot = "title"
+nth = 0
+field = "body"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:conversations/drafts/column/1"
+slot = "column"
+nth = 1
+field = "aiWritten"
 role = "compact"
 
 [[page.place]]
