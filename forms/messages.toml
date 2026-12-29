@@ -121,8 +121,9 @@ label = "menu-drafts"
 elem = "menu:3.0"
 kind = "command"
 label = "menu-draft-create"
-source = 3
+source = 1
 command = "draft.create"
+on = "selected"
 
 [[menu.entries]]
 elem = "menu:3.1"
@@ -130,6 +131,7 @@ kind = "command"
 label = "menu-draft-edit"
 source = 3
 command = "draft.edit"
+on = "selected"
 
 [[menu.entries]]
 elem = "menu:3.2"
@@ -137,6 +139,7 @@ kind = "command"
 label = "menu-draft-send"
 source = 3
 command = "draft.send"
+on = "selected"
 
 [[menu.entries]]
 elem = "menu:3.3"
@@ -144,6 +147,7 @@ kind = "command"
 label = "menu-draft-delete"
 source = 3
 command = "draft.delete"
+on = "selected"
 
 [[menu]]
 elem = "menu:2"
@@ -155,6 +159,12 @@ elem = "menu:2.0"
 kind = "view"
 label = "view-conversations"
 view = "conversations"
+
+[[menu.entries]]
+elem = "menu:2.1"
+kind = "view"
+label = "view-drafts"
+view = "drafts"
 
 [[menu]]
 elem = "menu:9"
@@ -196,60 +206,38 @@ field = "unread"
 role = "compact"
 
 [[page.place]]
-elem = "block:conversations/main"
+elem = "block:conversations/thread"
 at = "main"
 block = "list"
 source = 2
 title = "tab-thread"
 
 [[page.place.bind]]
-elem = "binding:conversations/main/title/0"
+elem = "binding:conversations/thread/title/0"
 slot = "title"
 nth = 0
 field = "body"
 role = "display"
 
 [[page.place.bind]]
-elem = "binding:conversations/main/column/1"
+elem = "binding:conversations/thread/column/1"
 slot = "column"
 nth = 1
 field = "author"
 role = "compact"
 
 [[page.place.bind]]
-elem = "binding:conversations/main/column/2"
+elem = "binding:conversations/thread/column/2"
 slot = "column"
 nth = 2
 field = "sent"
 role = "compact"
 
 [[page.place.bind]]
-elem = "binding:conversations/main/column/3"
+elem = "binding:conversations/thread/column/3"
 slot = "column"
 nth = 3
 field = "read"
-role = "compact"
-
-[[page.place]]
-elem = "block:conversations/drafts"
-at = "tab"
-parent = "block:conversations/main"
-block = "list"
-source = 3
-title = "tab-drafts"
-
-[[page.place.bind]]
-elem = "binding:conversations/drafts/title/0"
-slot = "title"
-nth = 0
-field = "body"
-role = "display"
-
-[[page.place.bind]]
-elem = "binding:conversations/drafts/column/1"
-slot = "column"
-nth = 1
-field = "aiWritten"
 role = "compact"
 
 [[page.place]]
@@ -259,6 +247,45 @@ block = "empty-state"
 title = "messages-empty-title"
 text = "messages-empty-text"
 
+# ---- page 2: the drafts of the reader
+[[page]]
+elem = "page:drafts"
+page = "drafts"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:drafts/main"
+at = "main"
+block = "list"
+source = 3
+title = "tab-drafts"
+
+[[page.place.bind]]
+elem = "binding:drafts/main/title/0"
+slot = "title"
+nth = 0
+field = "body"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:drafts/main/column/1"
+slot = "column"
+nth = 1
+field = "aiWritten"
+role = "compact"
+
+[[page.place]]
+elem = "block:drafts/empty"
+at = "empty"
+block = "empty-state"
+title = "drafts-empty-title"
+text = "drafts-empty-text"
+
 [[view]]
 elem = "view:conversations"
 view = "conversations"
+
+[[view]]
+elem = "view:drafts"
+view = "drafts"

@@ -22,3 +22,6 @@ menu-draft-edit = Change my draft
 menu-draft-send = Send my draft
 menu-draft-delete = Throw away my draft
 tab-drafts = Drafts
+view-drafts = Drafts
+drafts-empty-title = No drafts
+drafts-empty-text = A text prepared for you, by you or by an AI helper, waits here until you send it.

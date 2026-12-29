@@ -22,3 +22,6 @@ menu-draft-edit = Meinen Entwurf ändern
 menu-draft-send = Meinen Entwurf senden
 menu-draft-delete = Meinen Entwurf verwerfen
 tab-drafts = Entwürfe
+view-drafts = Entwürfe
+drafts-empty-title = Keine Entwürfe
+drafts-empty-text = Ein für dich vorbereiteter Text, von dir oder einer KI-Hilfe, wartet hier, bis du ihn sendest.
