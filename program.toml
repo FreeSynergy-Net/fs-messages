@@ -7,7 +7,7 @@ role = "program"
 
 [program]
 name = "messages"
-version = "0.0.1"
+version = "0.0.3"
 title = "messages-title"
 icon = "mail-send"
 
