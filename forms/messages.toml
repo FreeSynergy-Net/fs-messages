@@ -1,14 +1,12 @@
 # forms description of the messages frontend "messages": the conversations of the person, the thread of the chosen one.
-# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
+# Frontend file (header fsf/1, read by fs-format-fsf). Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
 # Source = module messages. Forms (computed, served by the module): conversations@1.0.0 (id, title, lastSent, lastBody, unread),
 # thread@1.0.0 (id, author, body, sent, read; scope = the chosen conversation, the host word {selected-list}). The search form search@1.0.0 of the module has no page here yet (card: a host word for the typed text).
 # Commands are the keys of its command set messages@0.1: conversation.create, conversation.update (rename, a host word), conversation.delete (to the trash, a host word), message.send, message.edit, message.mark-read, message.mark-unread, draft.create, draft.edit, draft.send, draft.delete.
 # Unproven (see CHECKLIST.md): the block catalog has no chat block; the thread is shown as a `list`.
-schema = 4
-kind = "frontend"
-id = "messages"
+format = "fsf/1"
+name = "messages"
 extends = "net.freesynergy.Messages"
-exec = "fs-forms-run"
 title = "messages-title"
 style = "default"
 

@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- Changed (fsf wave; AI-assisted by Claude Sonnet 5.5): the frontend file takes the header fsf/1 (format, name, extends, title, style; no schema, kind, id or exec key; the engine default applies). The body is unchanged.
+
 - Changed (AI-assisted by Claude Sonnet 5.5): the manifest pin `[ci] release` names the tool commit bc5eb9e8 (its catalog has the module `messages` 0.2.0, the older pin had not: the Windows check said module-unknown); the callers and the generated packaging files are regenerated with it.
 - Added (AI-assisted by Claude Sonnet 5.5): menu entries for rename and trash of a conversation (host words) and a Drafts menu (write, change, send, throw away) over a third source, the drafts of the reader, shown on a page of their own (view Drafts); the draft entries act on the selected draft, `draft.create` on the selected conversation.
 - Added (AI-assisted by Claude Sonnet 5.5): the program description of `messages`: blueprint, forms (conversations and the thread of the chosen one), texts in English and German, the three workflows (check, release, windows) pinned to the tool main of the day.
