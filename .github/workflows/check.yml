@@ -20,6 +20,6 @@ concurrency:
 # The pin is a full commit SHA of fs-tool-release (never a tag, never @main).
 jobs:
   check:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@bc5eb9e8c8ada432f0cc8d82c16a7c946c2364d3
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@0e40a742d83ef8aebf8473b18d74c62975db1b55
     with:
       blueprint: "off"
