@@ -2,7 +2,7 @@
 
 fs-messages is a **data package**: it holds no program code. The module `messages` (repo `fs-module-messages`) owns the conversations, the messages, the read marks and the rule who sees what. The program is the description of how to show them.
 
-- `scaffold.toml` – the blueprint: program `messages`, module `messages` (0.2.0), types `Conversation` and `Message`, one frontend, help texts in English and German.
+- `program.toml` – the program file (format fsp/1, hand-written): the program, the module ranges it needs and its frontend; the frontend file under `forms/` carries the header fsf/1.
 - `forms/` – the frontend as a forms description: the conversations and the thread of the chosen one; see the header of `forms/messages.toml`.
 - `texts/` – the words (English, German), `catalog/settings.toml` – the program declares no settings.
 

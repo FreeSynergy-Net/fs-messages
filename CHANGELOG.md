@@ -4,7 +4,7 @@ Version = tag.
 
 ## Unreleased
 
-- Changed (fsf wave; AI-assisted by Claude Sonnet 5.5): the frontend file takes the header fsf/1 (format, name, extends, title, style; no schema, kind, id or exec key; the engine default applies). The body is unchanged.
+- Changed (fsf wave + program file; AI-assisted by Claude Sonnet 5.5): the program file is `program.toml` (format fsp/1, hand-written: the program, the module ranges, the frontend); the frontend file takes the header fsf/1 (format, name, extends, title, style; the engine default applies). Removed, nothing reads them any more: `scaffold.toml`, `packaging/layout/`, `packaging/help.toml` (if present), the empty `catalog/settings.toml` (if present), `.github/workflows/windows.yml` (it ran the retired blueprint check) and `release.yml` (built from the removed scaffold; a new release workflow comes with `fs-ci package`, no tag before it). `check.yml` runs with the blueprint check off.
 
 - Changed (AI-assisted by Claude Sonnet 5.5): the manifest pin `[ci] release` names the tool commit bc5eb9e8 (its catalog has the module `messages` 0.2.0, the older pin had not: the Windows check said module-unknown); the callers and the generated packaging files are regenerated with it.
 - Added (AI-assisted by Claude Sonnet 5.5): menu entries for rename and trash of a conversation (host words) and a Drafts menu (write, change, send, throw away) over a third source, the drafts of the reader, shown on a page of their own (view Drafts); the draft entries act on the selected draft, `draft.create` on the selected conversation.

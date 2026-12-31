@@ -1,0 +1,21 @@
+format = "fsp/1"
+role = "program"
+
+# The program file of fs-messages (format fsp/1, read by fs-format-fsp `parse_program`): the program, the modules it needs and its frontend(s).
+# Hand-written; it is the one file the installed program is read from: no layout file, no generator, no code in this repository.
+# Module ranges follow the 0.x rule (no minor jump). The engine each frontend opens in is named in the header of the frontend file, not here.
+
+[program]
+name = "messages"
+version = "0.0.1"
+title = "messages-title"
+icon = "mail-send"
+
+[[module]]
+name = "messages"
+requires = ">=0.2.0, <0.3.0"
+
+[[frontend]]
+name = "messages"
+description = "forms/messages.toml"
+start = true
